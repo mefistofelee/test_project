@@ -1,21 +1,34 @@
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
+import uvicorn
+import webbrowser
 
 app = FastAPI(
     title="API",
     version="1.0.0",
-    description="Use **Swagger UI** below to try the endpoints. Click an endpoint, then **Try it out** → **Execute**.",
-    docs_url="/docs",  # Swagger UI
+    description="Simple FastAPI service with Swagger UI for testing endpoints.",
+    openapi_url="/openapi.json",
+    docs_url="/swagger",  # Swagger UI
     redoc_url="/redoc",
 )
 
 
 @app.get(
     "/",
-    summary="Root",
-    description="Returns a welcome message. Use this to verify the API is running.",
+    include_in_schema=False,
 )
-def read_root():
-    return {"message": "Hello, World!"}
+def root() -> RedirectResponse:
+    """
+    Redirect the browser from the API root to the Swagger UI.
+    """
+    return RedirectResponse(url="/swagger")
+
+
+if __name__ == "__main__":
+    # Start the API and automatically open Swagger UI in the browser
+    url = "http://127.0.0.1:8000/swagger"
+    webbrowser.open(url)
+    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
 
 
 @app.get(

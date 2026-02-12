@@ -19,14 +19,14 @@ A Python API project using FastAPI.
    ```
 
 4. **Test the API with Swagger UI:**
-   - Open **http://localhost:8000/docs** in your browser.
+   - Open **http://localhost:8000** or **http://localhost:8000/swagger** in your browser.
    - Click an endpoint → **Try it out** → **Execute** to send requests and see responses.
 
    Other URLs:
-   - API base: http://localhost:8000
+   - OpenAPI schema (JSON): http://localhost:8000/openapi.json
    - ReDoc: http://localhost:8000/redoc
 
 ## Endpoints
 
-- `GET /` - Welcome message
+- `GET /` - Redirects to Swagger UI
 - `GET /health` - Health check endpoint
